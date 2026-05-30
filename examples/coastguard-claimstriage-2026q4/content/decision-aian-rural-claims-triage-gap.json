@@ -1,0 +1,44 @@
+{
+  "decision_card_version": "0.1",
+  "decision_id": "COASTGUARD-DEC-2026-Q4-FOUR-FIFTHS-0007",
+  "issued_at": "2026-12-10T16:00:00Z",
+  "buyer": {
+    "name": "Coastguard Insurance",
+    "url": "https://coastguard-insurance.example/",
+    "insurer_designation": "admitted-insurer-multi-state",
+    "buyer_role": "fair-insurance-committee-+-compliance-officer"
+  },
+  "subject": {
+    "ai_system": "VendorI ClaimsTriage v3.x",
+    "intended_use": "AI-assisted claims-triage scoring for personal-property-homeowners + renters claims",
+    "covered_subgroup": {
+      "dimension": "RACE_ETHNICITY + geographic-rural-urban-suburban + line-of-business",
+      "values": ["RACE_ETHNICITY:AIAN", "geographic-rural-urban-suburban:rural", "line-of-business:personal-property-homeowners"],
+      "label": "AIAN claimants in rural property-homeowners claims"
+    },
+    "documents_reviewed": [
+      {"name": "per-cohort-performance-race.json", "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"},
+      {"name": "per-cohort-ecdis-attribution.json", "sha256": "c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6"}
+    ]
+  },
+  "decision": {
+    "status": "four-fifths-violation-with-remediation",
+    "rationale": "VendorI ClaimsTriage v3.x routed 0.34 of AIAN-claimant rural property claims to fast-track approval (n=47) vs 0.56 for the comparator cohort (WHITE non-Hispanic suburban property claims, n=2,134). Selection-rate ratio 0.61, below the four-fifths threshold of 0.80. The 14 affected claims were caught by human adjusters (refer-to-human pathway worked) but the underlying AI triage gap is CO SB 21-169-implicating + NAIC AI Model Bulletin §3 risk-management gap regardless of consumer outcome. Coastguard suspended VendorI ClaimsTriage v3.x for the affected subgroup; VendorI committed PCCP-style remediation by v3.3 (March 2027); Connecticut state DOI notification filed; CO SB 21-169 §10-3-1104.9(7) actuarial-soundness review evaluated and not applicable (the gap is NOT actuarially justified).",
+    "conditions": [
+      {"id": "subgroup-suspension",          "type": "intended-use-restriction",     "description": "VendorI ClaimsTriage v3.x suspended for AIAN-claimant rural property claims. Affected claims route to human-only triage workflow.", "owner": "Coastguard VP Claims + Fair Insurance Committee", "active_from": "2026-12-10T00:00:00Z", "review_at": "2027-03-15T00:00:00Z"},
+      {"id": "vendor-v3.3-validation",       "type": "vendor-commitment",             "description": "VendorI delivers v3.3 with documented four-fifths-rule compliance for the affected subgroup. Coastguard back-tests internally before re-enabling.", "owner": "VendorI Engineering + Coastguard Model Risk Officer", "active_from": "2026-12-10T00:00:00Z", "review_at": "2027-03-01T00:00:00Z"},
+      {"id": "ct-state-doi-notification-filed","type": "state-regulator-notification", "description": "Connecticut Insurance Department notification filed 2026-12-12 per Notice 2024-1 adoption of NAIC AI Model Bulletin §3.", "owner": "Coastguard Compliance Officer", "active_from": "2026-12-12T00:00:00Z", "review_at": "CID-response-pending"}
+    ]
+  },
+  "publishing": {
+    "decision_uri": "https://coastguard-insurance.example/.well-known/decisions/COASTGUARD-DEC-2026-Q4-FOUR-FIFTHS-0007.json",
+    "audit_stream_event_kind": "insurance_bias_coverage.remediation_committed",
+    "signed_by_key_uri": "https://coastguard-insurance.example/.well-known/keys/decision-signer.json#k-2026q4"
+  },
+  "history": [
+    {"state": "draft",                                  "at": "2026-12-08T14:00:00Z"},
+    {"state": "fair-insurance-committee-review",        "at": "2026-12-09T16:00:00Z"},
+    {"state": "compliance-officer-approved",             "at": "2026-12-10T15:00:00Z"},
+    {"state": "four-fifths-violation-with-remediation",  "at": "2026-12-10T16:00:00Z"}
+  ]
+}

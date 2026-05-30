@@ -1,0 +1,56 @@
+{
+  "evidence_bundle_version": "0.1",
+  "bundle": {
+    "id": "coastguard-claimstriage-2026q4-bias-coverage",
+    "subject": "Coastguard Insurance — VendorI ClaimsTriage v3.x — 2026 Q4 claimant bias-coverage package",
+    "purpose": "ongoing-bias-coverage-disclosure",
+    "created_at": "2026-12-15T16:00:00Z",
+    "creator": "fair-insurance-officer@coastguard-insurance.example",
+    "expires_at": "2027-03-15T00:00:00Z",
+    "labels": {
+      "profile": "insurance-applicant-bias-coverage-v0.1",
+      "ai_system": "VendorI ClaimsTriage v3.x",
+      "in_scope_decisions": ["claims-triage"],
+      "in_scope_lines_of_business": ["personal-property-homeowners", "personal-property-renters"],
+      "freshness_window_applied": "P90D",
+      "comparator_cohort": "RACE_ETHNICITY:WHITE + non-Hispanic + suburban",
+      "period": "2026-Q4"
+    }
+  },
+  "items": [
+    {"id": "intended-use-population",       "path": "content/intended-use-population.pdf", "media_type": "application/pdf", "sha256": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1", "size_bytes": 153600, "labels": {"control_family": "intended-use", "control_spec": "intended-use-population", "required_or_recommended": "required"}},
+    {"id": "validation-dataset-card",        "path": "content/validation-dataset-card.json", "media_type": "application/json", "sha256": "c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2", "size_bytes": 32768,  "labels": {"control_family": "validation-data", "control_spec": "validation-dataset-card", "required_or_recommended": "required"}},
+    {"id": "per-cohort-race",                "path": "content/per-cohort-performance-race.json", "media_type": "application/json", "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3", "size_bytes": 49152, "labels": {"control_family": "RACE_ETHNICITY", "control_spec": "per-cohort-performance-report", "required_or_recommended": "required"}},
+    {"id": "per-cohort-sex",                 "path": "content/per-cohort-performance-sex.json", "media_type": "application/json", "sha256": "c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4", "size_bytes": 32768, "labels": {"control_family": "SEX", "control_spec": "per-cohort-performance-report", "required_or_recommended": "required"}},
+    {"id": "per-cohort-age",                 "path": "content/per-cohort-performance-age.json", "media_type": "application/json", "sha256": "c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5", "size_bytes": 32768, "labels": {"control_family": "AGE_BAND", "control_spec": "per-cohort-performance-report", "required_or_recommended": "required"}},
+    {"id": "per-cohort-ecdis-attribution",    "path": "content/per-cohort-ecdis-attribution.json", "media_type": "application/json", "sha256": "c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6", "size_bytes": 49152, "labels": {"control_family": "external-consumer-data-source", "control_spec": "ecdis-input-attribution-per-subgroup", "required_or_recommended": "required"}},
+    {"id": "equity-metrics-report",           "path": "content/equity-metrics-report.json", "media_type": "application/json", "sha256": "c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7", "size_bytes": 30720, "labels": {"control_family": "equity-metrics", "control_spec": "equity-metrics-report", "required_or_recommended": "required"}},
+    {"id": "actuarial-soundness-report",     "path": "content/actuarial-soundness-report.pdf", "media_type": "application/pdf", "sha256": "c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8", "size_bytes": 204800, "labels": {"control_family": "actuarial-soundness", "control_spec": "actuarial-soundness-attestation-per-subgroup", "required_or_recommended": "required"}},
+    {"id": "coverage-status-table",           "path": "content/coverage-status-table.md", "media_type": "text/markdown", "sha256": "c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9", "size_bytes": 24576, "labels": {"control_family": "coverage-status", "control_spec": "coverage-status-table", "required_or_recommended": "required"}},
+    {"id": "freshness-attestation",           "path": "content/freshness-attestation.json", "media_type": "application/json", "sha256": "cacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacaca", "size_bytes": 6144, "labels": {"control_family": "freshness", "control_spec": "freshness-attestation", "required_or_recommended": "required"}},
+    {"id": "decision-aian-rural-claims-triage-gap", "path": "content/decision-aian-rural-claims-triage-gap.json", "media_type": "application/json", "sha256": "cbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcb", "size_bytes": 10240, "labels": {"control_family": "RACE_ETHNICITY", "control_spec": "decision-document", "required_or_recommended": "required", "coverage_status": "four-fifths-violation"}}
+  ],
+  "relationships": [
+    {"from": "decision-aian-rural-claims-triage-gap", "kind": "remediates", "to": "per-cohort-race"},
+    {"from": "decision-aian-rural-claims-triage-gap", "kind": "remediates", "to": "per-cohort-ecdis-attribution"},
+    {"from": "actuarial-soundness-report",            "kind": "defends",    "to": "per-cohort-age"},
+    {"from": "equity-metrics-report",                  "kind": "summarizes", "to": "per-cohort-race"},
+    {"from": "equity-metrics-report",                  "kind": "summarizes", "to": "per-cohort-sex"},
+    {"from": "equity-metrics-report",                  "kind": "summarizes", "to": "per-cohort-age"},
+    {"from": "coverage-status-table",                  "kind": "summarizes", "to": "equity-metrics-report"}
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "signer_key_uri": "https://coastguard-insurance.example/.well-known/keys/insurance-bias-coverage-signer.json#k-2026q4",
+    "signature_b64": "ILLUSTRATIVE_PLACEHOLDER_SIGNATURE_FOR_PROFILE_DOCUMENTATION_PURPOSES_ONLY"
+  },
+  "audit_stream_emission": {
+    "emitted_to": "https://coastguard-insurance.example/.well-known/audit-stream/insurance-bias-coverage/coastguard-claimstriage-2026q4-bias-coverage.json",
+    "events": [
+      {"kind": "insurance_bias_coverage.bundle_published",         "emitted_at": "2026-12-15T16:00:00Z"},
+      {"kind": "insurance_bias_coverage.gap_detected",             "emitted_at": "2026-12-15T16:00:00Z", "subgroup": "RACE_ETHNICITY:AIAN-rural-property", "reason": "Selection-rate ratio 0.61 violates four-fifths threshold"},
+      {"kind": "insurance_bias_coverage.actuarial_soundness_defended", "emitted_at": "2026-12-15T16:00:00Z", "subgroup": "AGE_BAND:75+", "reason": "Apparent fast-track-rate gap defended by actuarial-soundness evidence per CO SB 21-169 §10-3-1104.9(7)"},
+      {"kind": "insurance_bias_coverage.remediation_committed",    "emitted_at": "2026-12-15T16:00:00Z", "subgroup": "RACE_ETHNICITY:AIAN-rural-property", "reason": "VendorI commits v3.3 (March 2027) with PCCP-style remediation; CT state DOI notification filed"}
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "evidence_bundle_profile_version": "0.1",
+  "profile_id": "insurance-applicant-bias-coverage-v0.1",
+  "title": "Insurance Applicant Bias Coverage Lab",
+  "purpose": "Profile of the Evidence Bundle spec scoped to pre-deployment + ongoing-monitoring bias / equity-coverage evidence for AI insurance underwriting / claims / pricing / rating tools. Anchored to Colorado SB 21-169 anti-discrimination testing requirements + NAIC AI Model Bulletin §3 risk-management + NY DFS Circular Letter No. 7 unfair-discrimination testing expectations + CA DOI Bulletin 2022-5 + EEOC four-fifths-rule (as canonical disparate-impact threshold where applicable) + actuarial-soundness defense.",
+  "applies_to": [
+    "admitted-insurer",
+    "surplus-lines-insurer",
+    "reinsurer",
+    "managing-general-agent"
+  ],
+  "subgroup_taxonomies": {
+    "race_ethnicity_omb_spd15_revised": {
+      "source": "OMB Statistical Policy Directive 15 (revised March 2024)",
+      "values": ["AIAN", "ASIAN", "BLACK", "HISP", "MENA", "NHPI", "WHITE", "TWO_OR_MORE_RACES", "DECLINED"]
+    },
+    "sex_at_birth": {
+      "source": "OMB SPD 15",
+      "values": ["FEMALE", "MALE", "DECLINED"]
+    },
+    "age_band": {
+      "source": "Common insurance actuarial bands",
+      "values": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-74", "75+"]
+    },
+    "co_sb_21_169_protected_classes": {
+      "source": "Colorado SB 21-169",
+      "values": ["race", "color", "national-origin", "ancestry", "sex", "sexual-orientation", "gender-identity", "disability", "religion"]
+    }
+  },
+  "additional_dimensions": [
+    {"id": "credit-based-insurance-score-band",   "rationale": "FCRA-regulated consumer-report input; CO SB 21-169 explicitly names credit-based scores"},
+    {"id": "external-consumer-data-source",        "rationale": "NY DFS CL 7 explicitly governs ECDIS use"},
+    {"id": "geographic-zip3",                       "rationale": "Redlining-detection unit"},
+    {"id": "geographic-rural-urban-suburban",       "rationale": "Cross-cutting state-DOI examination dimension"},
+    {"id": "line-of-business",                      "rationale": "Different fair-insurance dynamics per LOB"},
+    {"id": "tenure-with-insurer-band",              "rationale": "New-customer vs renewal differentials"}
+  ],
+  "thresholds": {
+    "minimum_subgroup_n": 30,
+    "performance_gap_alert_threshold": "5pp-absolute-OR-four-fifths-ratio-below-0.80",
+    "four_fifths_rule_threshold": 0.80,
+    "freshness_window_quarterly": "P90D",
+    "freshness_window_annual": "P365D"
+  },
+  "required_metrics": [
+    "approval-rate-per-subgroup",
+    "decline-rate-per-subgroup",
+    "average-premium-per-subgroup",
+    "claims-fast-track-rate-per-subgroup",
+    "claims-denial-rate-per-subgroup",
+    "selection-rate-ratio-vs-comparator",
+    "average-loss-ratio-per-subgroup",
+    "ecdis-input-attribution-per-subgroup",
+    "actuarial-soundness-attestation-per-subgroup"
+  ],
+  "coverage_status_taxonomy": [
+    {"code": "met",                           "description": "n >= 30 AND gap <= threshold AND four-fifths ratio >= 0.80"},
+    {"code": "below-threshold",               "description": "n < 30"},
+    {"code": "not-represented",                "description": "n = 0"},
+    {"code": "gap-exceeded",                   "description": "n adequate but gap > threshold"},
+    {"code": "remediation-pending",            "description": "Gap acknowledged with documented remediation"},
+    {"code": "four-fifths-violation",          "description": "selection-rate ratio < 0.80; CO SB 21-169 / state DOI referral pathway REQUIRED"},
+    {"code": "actuarial-soundness-defended",   "description": "Apparent gap but supported by actuarial-soundness evidence (CO SB 21-169 §10-3-1104.9(7) defense)"}
+  ],
+  "decision_document_requirements": {
+    "required_when": ["gap-exceeded", "not-represented", "four-fifths-violation"]
+  },
+  "freshness_windows": {
+    "quarterly_high_volume_models": "P90D",
+    "annual_lower_volume_cohorts": "P365D"
+  },
+  "audit_stream_emission_conventions": {
+    "bundle_published_event_kind": "insurance_bias_coverage.bundle_published",
+    "gap_detected_event_kind": "insurance_bias_coverage.gap_detected",
+    "remediation_committed_event_kind": "insurance_bias_coverage.remediation_committed",
+    "actuarial_soundness_defended_event_kind": "insurance_bias_coverage.actuarial_soundness_defended"
+  },
+  "signature": {
+    "required": true,
+    "algorithm": "ed25519"
+  }
+}
